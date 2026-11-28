@@ -22,12 +22,12 @@
   hjem.users.panic = {
     packages = with pkgs; [
       # app
-      amberol
       celluloid
       fractal
       gnome-extension-manager
       qq
       resources
+      rufin
 
       # cmd
       fastfetch

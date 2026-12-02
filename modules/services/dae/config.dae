@@ -7,6 +7,7 @@ global {
 
 subscription {
   main: ''
+  minor: ''
 }
 
 dns {
@@ -25,17 +26,17 @@ dns {
 
 group {
   proxy {
-    filter: subtag(main) && name(keyword: '香港')
+    filter: name(regex: '🇭🇰|HK|hk|香港|港|HongKong') && !name(regex: '排除')
     policy: min_moving_avg
   }
 
   ai {
-    filter: subtag(main) && name(keyword: '狮城')
+    filter: name(regex: '🇸🇬|SG|sg|狮城|新加坡|Singapore') && !name(regex: '排除')
     policy: min_moving_avg
   }
 
   stream {
-    filter: subtag(main) && name(keyword: '香港')
+    filter: name(regex: '🇭🇰|HK|hk|香港|港|HongKong') && !name(regex: '排除')
     policy: min_moving_avg
   }
 }
@@ -51,7 +52,7 @@ routing {
   dip(geoip:cn) -> direct
   domain(geosite:cn) -> direct
 
-  domain(geosite:openai) -> ai
+  domain(suffix: withgoogle.com, suffix: notebooklm.google, geosite: category-ai-!cn) -> ai
 
   domain(
     geosite:spotify,

@@ -18,6 +18,8 @@
       "window.autoDetectColorScheme" = true;
 
       "C_Cpp.intelliSenseEngine" = "disabled";
+
+      "chat.disableAIFeatures" = true;
     };
   };
 }
